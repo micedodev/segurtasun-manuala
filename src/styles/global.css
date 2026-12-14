@@ -156,6 +156,59 @@
     content: '';
     @apply absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-rojo;
   }
+
+  /* Markdown didaktikoa: segurtasun perimetralaren bi hizkuntza-bertsioak. */
+  .manual-content > h1 {
+    @apply mt-4 text-[clamp(2.4rem,7vw,4.5rem)] font-extralight uppercase leading-[0.98] tracking-tight;
+  }
+  .manual-content > h2 {
+    @apply mt-14 border-l-2 border-rojo pl-4 text-[1.8rem] font-light leading-tight tracking-tight md:text-[2.1rem];
+  }
+  .manual-content h3 {
+    @apply mt-8 text-[1.3rem] font-medium tracking-tight;
+  }
+  .manual-content p {
+    @apply mt-3 leading-relaxed text-hueso/90;
+  }
+  .manual-content > blockquote,
+  .manual-content h2 + blockquote {
+    @apply mt-5 border-l-2 border-rojo/70 pl-4 text-[1.2rem] font-light text-piedra;
+  }
+  .manual-content blockquote p {
+    @apply mt-0 text-inherit;
+  }
+  .manual-content ol,
+  .manual-content ul {
+    @apply mt-4 space-y-3 pl-6 text-hueso/90;
+  }
+  .manual-content ol {
+    list-style: decimal-leading-zero;
+  }
+  .manual-content ul {
+    list-style: disc;
+  }
+  .manual-content li::marker {
+    color: #d94848;
+  }
+  .manual-content table {
+    @apply mt-5 w-full border-collapse text-left text-[0.95rem];
+  }
+  .manual-content th,
+  .manual-content td {
+    @apply border-b border-white/10 px-3 py-3 align-top;
+  }
+  .manual-content th {
+    @apply text-hueso;
+  }
+  .manual-content td {
+    @apply text-piedra;
+  }
+  .manual-content hr {
+    @apply my-10 border-white/10;
+  }
+  .manual-content em {
+    @apply text-piedra;
+  }
 }
 
 /* Ikatz-aleak web osoaren gainean, oso leun. */

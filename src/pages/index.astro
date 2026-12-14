@@ -66,4 +66,43 @@ const kasuKopurua = kasuak && kasuak.mota === 'kasuak' ? kasuak.kasuak.length : 
       </section>
     ))
   }
+
+  <section id="perimetrala" aria-labelledby="perimetrala-izenburua" class="mx-auto mt-16 max-w-6xl px-5 md:px-8">
+    <div class="mb-6 flex items-start gap-4 border-b border-white/10 pb-6 md:items-center md:gap-5">
+      <span class="epnum mt-1 h-11 w-11 text-[0.85rem] text-rojo md:mt-0 md:h-14 md:w-14 md:text-[1rem]" aria-hidden="true">05</span>
+      <div class="min-w-0">
+        <p class="etiketa text-piedra">Atal berria · Euskaraz eta castellanoz</p>
+        <h2 id="perimetrala-izenburua" class="text-[1.9rem] font-light leading-tight tracking-tight md:text-[2.4rem]">
+          <a href="/perimetral/" class="hover:text-rojovivo">Segurtasun perimetrala / Seguridad perimetral</a>
+        </h2>
+        <p class="mt-1 max-w-testua text-piedra">Firewall, VPN, DMZ eta proxy: funtzionamendua, mugak eta erabilera segurua.</p>
+      </div>
+    </div>
+    <ol class="grid gap-x-10 md:grid-cols-2">
+      {[
+        { eu: 'Firewall', es: 'Cortafuegos', slugEu: '1-firewall', slugEs: '1-cortafuegos', laburpenaEu: 'Sareko konexioak arauen arabera baimentzen edo blokeatzen ditu.', laburpenaEs: 'Permite o bloquea conexiones de red mediante reglas.' },
+        { eu: 'VPN', es: 'VPN', slugEu: '2-vpn', slugEs: '2-vpn', laburpenaEu: 'Sare publiko baten gaineko komunikazioa zifratzen du.', laburpenaEs: 'Cifra la comunicación que circula por una red pública.' },
+        { eu: 'DMZ', es: 'DMZ', slugEu: '3-dmz', slugEs: '3-dmz', laburpenaEu: 'Zerbitzu publikoak barne saretik bereizten ditu.', laburpenaEs: 'Separa los servicios públicos de la red interna.' },
+        { eu: 'Proxy', es: 'Proxy', slugEu: '4-proxy', slugEs: '4-proxy', laburpenaEu: 'Eskaerak iragazten ditu bezeroaren eta helmugaren artean.', laburpenaEs: 'Filtra solicitudes entre el cliente y el destino.' },
+      ].map((gaia, i) => (
+        <li class="border-b border-white/10">
+          <div class="flex items-start gap-4 py-5">
+            <span class="mt-1 w-7 shrink-0 font-mono text-[0.85rem] font-medium tabular-nums text-rojo" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[1.3rem] font-normal leading-snug tracking-tight">{gaia.eu} <span class="text-piedra">/ {gaia.es}</span></span>
+              <span class="mt-1 block text-[0.98rem] leading-snug text-piedra"><span lang="eu">{gaia.laburpenaEu}</span><br /><span lang="es">{gaia.laburpenaEs}</span></span>
+              <span class="mt-3 flex flex-wrap gap-4 text-[0.9rem]">
+                <a href={`/perimetral/eu/#${gaia.slugEu}`} class="esteka">Euskara</a>
+                <a href={`/perimetral/es/#${gaia.slugEs}`} class="esteka" lang="es">Castellano</a>
+              </span>
+            </span>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/perimetral/eu/" class="btn-rojo">Euskara <span aria-hidden="true">→</span></a>
+      <a href="/perimetral/es/" class="btn-line">Castellano <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 </Base>

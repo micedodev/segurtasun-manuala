@@ -55,13 +55,23 @@
       "permanent": true
     },
     {
-      "source": "/:lang(eu|es)/perimetral",
-      "destination": "/",
+      "source": "/eu/perimetral",
+      "destination": "/perimetral/eu/",
       "permanent": true
     },
     {
-      "source": "/:lang(eu|es)/perimetral/",
-      "destination": "/",
+      "source": "/eu/perimetral/",
+      "destination": "/perimetral/eu/",
+      "permanent": true
+    },
+    {
+      "source": "/es/perimetral",
+      "destination": "/perimetral/es/",
+      "permanent": true
+    },
+    {
+      "source": "/es/perimetral/",
+      "destination": "/perimetral/es/",
       "permanent": true
     },
     {
