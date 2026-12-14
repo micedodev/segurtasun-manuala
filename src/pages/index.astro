@@ -80,13 +80,13 @@ const kasuKopurua = kasuak && kasuak.mota === 'kasuak' ? kasuak.kasuak.length : 
     </div>
     <ol class="grid gap-x-10 md:grid-cols-2">
       {[
-        { izena: 'Firewall', slug: '1-firewall', laburpena: 'Sareko konexioak arauen arabera baimentzen edo blokeatzen ditu.' },
-        { izena: 'VPN', slug: '2-vpn', laburpena: 'Sare publiko baten gaineko komunikazioa zifratzen du.' },
-        { izena: 'DMZ', slug: '3-dmz', laburpena: 'Zerbitzu publikoak barne saretik bereizten ditu.' },
-        { izena: 'Proxy', slug: '4-proxy', laburpena: 'Eskaerak iragazten ditu bezeroaren eta helmugaren artean.' },
+        { izena: 'Firewall', slug: 'firewall', laburpena: 'Sareko konexioak arauen arabera baimentzen edo blokeatzen ditu.' },
+        { izena: 'VPN', slug: 'vpn', laburpena: 'Sare publiko baten gaineko komunikazioa zifratzen du.' },
+        { izena: 'DMZ', slug: 'dmz', laburpena: 'Zerbitzu publikoak barne saretik bereizten ditu.' },
+        { izena: 'Proxy', slug: 'proxy', laburpena: 'Eskaerak iragazten ditu bezeroaren eta helmugaren artean.' },
       ].map((gaia, i) => (
         <li class="border-b border-white/10">
-          <a href={`/perimetral/#${gaia.slug}`} class="group flex items-start gap-4 py-5">
+          <a href={`/perimetral/${gaia.slug}/`} class="group flex items-start gap-4 py-5">
             <span class="mt-1 w-7 shrink-0 font-mono text-[0.85rem] font-medium tabular-nums text-rojo" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <span class="min-w-0 flex-1">
               <span class="block text-[1.3rem] font-normal leading-snug tracking-tight transition-colors group-hover:text-rojovivo">{gaia.izena}</span>

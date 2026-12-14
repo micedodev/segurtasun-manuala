@@ -22,7 +22,7 @@ Zibererasoek beste egitura bat dute: **Zer gertatu zen**, **Nola egin zuten**, *
 
 Unitate bakoitzaren adibide didaktikoak eta benetako zibererasoak bereizita daude. Perimetroko lau enpresen kasuak fikziozkoak dira; erreferentziak `/iturriak/` orrian daude.
 
-Segurtasun perimetraleko atalak `contenidos/eu/segurtasun-perimetrala.md` dokumentua erabiltzen du. Webeko atala `/perimetral/` helbidean dago, euskaraz.
+Segurtasun perimetraleko aurkibidea `/perimetral/` helbidean dago; Firewall, VPN, DMZ eta Proxy bakoitzak bere fitxa dauka (`/perimetral/firewall/`, `/perimetral/vpn/`, `/perimetral/dmz/`, `/perimetral/proxy/`). Edukia `contenidos/eu/perimetral/` dokumentuetan dago.
 
 ## Teknologia
 
@@ -37,6 +37,7 @@ Segurtasun perimetraleko atalak `contenidos/eu/segurtasun-perimetrala.md` dokume
 src/
 ├── data/gida.ts            ← eduki guztia (testuak, urratsak, adibideak, iturriak)
 ├── data/eragina.ts         ← eragin-taula eta iritzia, orri bakoitzeko
+├── data/perimetrala.ts     ← perimetroko lau kontrolen goiburua eta bideak
 ├── layouts/Base.astro      ← goiburua, oina eta metadatuak
 ├── components/             ← gaien zerrenda, alboko menua eta aurrekoa/hurrengoa nabigazioa
 ├── contenidos/              ← iturburu didaktikoak
@@ -45,7 +46,7 @@ src/
     ├── [atala]/index.astro ← atal bakoitzaren aurkibidea
     ├── [atala]/[slug].astro← gai edo eraso bakoitzaren orria
     ├── iturriak.astro
-    ├── perimetral/          ← segurtasun perimetralaren atala
+    ├── perimetral/          ← aurkibidea eta [slug].astro lau fitxetarako
     └── 404.astro
 ```
 

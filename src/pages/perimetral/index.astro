@@ -1,5 +1,4 @@
 ---
-import { Content } from '../../../contenidos/eu/segurtasun-perimetrala.md';
 import Base from '../../layouts/Base.astro';
 ---
 
@@ -94,16 +93,16 @@ import Base from '../../layouts/Base.astro';
           <p class="etiketa text-rojo">Lau kontrol</p>
           <h2 id="kontrolak-title" class="mt-2 text-[1.8rem] font-light tracking-tight md:text-[2.2rem]">Bakoitzak, zulo bat estali</h2>
         </div>
-        <a href="#eduki-xehea" class="esteka text-[0.95rem]">Joan azalpenetara</a>
+        <a href="/perimetral/firewall/" class="esteka text-[0.95rem]">Hasi: Firewall</a>
       </div>
       <nav aria-label="Segurtasun perimetraleko kontrolak" class="control-grid mt-5 grid gap-x-8 md:grid-cols-2">
         {[
-          { id: '1-firewall', n: '01', title: 'Firewall', text: 'Zein konexio sar eta atera daitezkeen erabakitzen du.' },
-          { id: '2-vpn', n: '02', title: 'VPN', text: 'Sare publikoaren gaineko trafikoa babesten du.' },
-          { id: '3-dmz', n: '03', title: 'DMZ', text: 'Zerbitzu publikoak sare pribatutik bereizten ditu.' },
-          { id: '4-proxy', n: '04', title: 'Proxy', text: 'Eskaerak tartean hartu eta politikaren arabera aztertzen ditu.' },
+          { slug: 'firewall', n: '01', title: 'Firewall', text: 'Zein konexio sar eta atera daitezkeen erabakitzen du.' },
+          { slug: 'vpn', n: '02', title: 'VPN', text: 'Sare publikoaren gaineko trafikoa babesten du.' },
+          { slug: 'dmz', n: '03', title: 'DMZ', text: 'Zerbitzu publikoak sare pribatutik bereizten ditu.' },
+          { slug: 'proxy', n: '04', title: 'Proxy', text: 'Eskaerak tartean hartu eta politikaren arabera aztertzen ditu.' },
         ].map((item) => (
-          <a class="control-link group" href={`#${item.id}`}>
+          <a class="control-link group" href={`/perimetral/${item.slug}/`}>
             <span class="control-number" aria-hidden="true">{item.n}</span>
             <span class="min-w-0">
               <span class="block text-[1.3rem] font-normal tracking-tight transition-colors group-hover:text-rojovivo">{item.title}</span>
@@ -115,8 +114,9 @@ import Base from '../../layouts/Base.astro';
       </nav>
     </section>
 
-    <div id="eduki-xehea" class="manual-content mx-auto mt-12 max-w-testua border-t border-white/10 pt-8">
-      <Content />
-    </div>
+    <aside class="mt-12 border-y border-white/10 py-6 md:flex md:items-center md:justify-between md:gap-8">
+      <p class="max-w-testua text-[1.05rem] leading-relaxed text-piedra">Beharrezko defentsa-geruza da perimetroa, baina ez nahikoa: barruko sarbide legitimoa gaizki erabiltzea ez du berez geldiarazten.</p>
+      <a href="/iturriak/" class="esteka mt-4 inline-block shrink-0 md:mt-0">Ikusi iturriak</a>
+    </aside>
   </div>
 </Base>
