@@ -7,10 +7,9 @@ interface Props {
   deskribapena: string;
   /** Orri honen atala: nabigazioan markatzeko. */
   atala?: AtalId;
-  hizkuntza?: 'eu' | 'es';
 }
 
-const { izenburua, deskribapena, atala, hizkuntza = 'eu' } = Astro.props;
+const { izenburua, deskribapena, atala } = Astro.props;
 const osoa = `${izenburua} | SegurtasunManuala`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
@@ -21,16 +20,10 @@ const NAB: Record<AtalId, string> = {
   '3ud': 'Aktiboa',
   zibererasoak: 'Zibererasoak',
 };
-const NAB_ES: Record<AtalId, string> = {
-  '1ud': 'Introducción',
-  '2ud': 'Lógica',
-  '3ud': 'Activa',
-  zibererasoak: 'Ciberataques',
-};
 ---
 
 <!doctype html>
-<html lang={hizkuntza} class="grain">
+<html lang="eu" class="grain">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,7 +34,7 @@ const NAB_ES: Record<AtalId, string> = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={hizkuntza === 'es' ? 'es_ES' : 'eu_ES'} />
+    <meta property="og:locale" content="eu_ES" />
     <meta property="og:site_name" content="SegurtasunManuala" />
     <meta property="og:title" content={osoa} />
     <meta property="og:description" content={deskribapena} />
@@ -96,7 +89,7 @@ const NAB_ES: Record<AtalId, string> = {
                     <span class="mr-1 text-humo" aria-hidden="true">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    {hizkuntza === 'es' ? NAB_ES[a.id] : NAB[a.id]}
+                    {NAB[a.id]}
                   </a>
                 </li>
               ))
@@ -113,7 +106,7 @@ const NAB_ES: Record<AtalId, string> = {
                 ]}
               >
                 <span class="mr-1 text-humo" aria-hidden="true">05</span>
-                {hizkuntza === 'es' ? 'Perimetral' : 'Perimetrala'}
+                Perimetrala
               </a>
             </li>
           </ul>
@@ -129,15 +122,11 @@ const NAB_ES: Record<AtalId, string> = {
       <div class="mx-auto grid max-w-6xl gap-4 px-5 py-8 text-[0.95rem] text-piedra md:grid-cols-[1fr_auto] md:px-8">
         <div>
           <p class="font-medium text-hueso">Egilea: Markel Icedo</p>
-          <p>{hizkuntza === 'es' ? 'Trabajo para el módulo de Seguridad y Alta Disponibilidad.' : 'Segurtasuna eta Erabilgarritasun Handia modulurako lana.'}</p>
+          <p>Segurtasuna eta Erabilgarritasun Handia modulurako lana.</p>
         </div>
         <p class="md:text-right">
-          {hizkuntza === 'es'
-            ? 'Los casos de esta unidad son ficticios; los ciberataques están documentados.'
-            : 'Unitate honetako kasuak fikziozkoak dira; zibererasoak dokumentatuta daude.'}<br />
-          <a href="/iturriak/" class="esteka text-hueso">
-            {hizkuntza === 'es' ? 'Fuentes' : 'Ikusi iturriak'}
-          </a>
+          Perimetroko kasuak adibide didaktiko fikziozkoak dira.<br />
+          <a href="/iturriak/" class="esteka text-hueso">Ikusi iturriak</a>
         </p>
       </div>
     </footer>

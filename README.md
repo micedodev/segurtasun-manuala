@@ -11,7 +11,7 @@ Segurtasun informatikoko mehatxuak euskaraz, modu argian azalduta.
 | 2. unitatea: Segurtasun logikoa | Koobface, Botnet, Indar gordineko erasoa |
 | 3. unitatea: Segurtasun aktiboa | Atzeko ateak, Botnetak, Harrak, Mamuak, Troiarrak |
 | Zibererasoak | Stuxnet (2010), SolarWinds (2020) |
-| Segurtasun perimetrala | Firewall, Proxy, VPN, DMZ (euskara eta castellanoz) |
+| Segurtasun perimetrala | Firewall, VPN, DMZ eta Proxy |
 
 Gai bakoitzak bloke hauek ditu, beti ordena berean:
 **Zer den**, **Nola funtzionatzen du** (urrats zenbakituak), **Adibidea** (benetako kasua, iturriarekin), **Eragina**, **Nola babestu**, **Gogoratu** eta **Nire iritzia**.
@@ -22,7 +22,7 @@ Zibererasoek beste egitura bat dute: **Zer gertatu zen**, **Nola egin zuten**, *
 
 Unitate bakoitzaren adibide didaktikoak eta benetako zibererasoak bereizita daude. Perimetroko lau enpresen kasuak fikziozkoak dira; erreferentziak `/iturriak/` orrian daude.
 
-Segurtasun perimetraleko atalak dokumentu iturriak zuzenean erabiltzen ditu: `contenidos/eu/segurtasun-perimetrala.md` eta `contenidos/es/seguridad-perimetral.md`. Webean, `/perimetral/` orriak hizkuntza aukeratzeko sarrera ematen du; edukia `/perimetral/eu/` eta `/perimetral/es/` helbideetan dago.
+Segurtasun perimetraleko atalak `contenidos/eu/segurtasun-perimetrala.md` dokumentua erabiltzen du. Webeko atala `/perimetral/` helbidean dago, euskaraz.
 
 ## Teknologia
 
@@ -38,14 +38,14 @@ src/
 ├── data/gida.ts            ← eduki guztia (testuak, urratsak, adibideak, iturriak)
 ├── data/eragina.ts         ← eragin-taula eta iritzia, orri bakoitzeko
 ├── layouts/Base.astro      ← goiburua, oina eta metadatuak
-├── components/             ← gaien zerrenda, alboko menua eta perimetroko dokumentuaren layouta
-├── contenidos/              ← iturburu didaktikoak euskaraz eta castellanoz
+├── components/             ← gaien zerrenda, alboko menua eta aurrekoa/hurrengoa nabigazioa
+├── contenidos/              ← iturburu didaktikoak
 └── pages/
     ├── index.astro         ← hasiera
     ├── [atala]/index.astro ← atal bakoitzaren aurkibidea
     ├── [atala]/[slug].astro← gai edo eraso bakoitzaren orria
     ├── iturriak.astro
-    ├── perimetral/          ← hizkuntza-hautagailua eta bi bertsioak
+    ├── perimetral/          ← segurtasun perimetralaren atala
     └── 404.astro
 ```
 

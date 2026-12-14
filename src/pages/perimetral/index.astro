@@ -1,36 +1,122 @@
 ---
+import { Content } from '../../../contenidos/eu/segurtasun-perimetrala.md';
 import Base from '../../layouts/Base.astro';
 ---
 
 <Base
-  izenburua="Segurtasun perimetrala / Seguridad perimetral"
-  deskribapena="Firewall, proxy, VPN eta DMZ. Lau kontrolak euskaraz eta castellanoz."
+  izenburua="Segurtasun perimetrala"
+  deskribapena="Firewall, VPN, DMZ eta proxya: nola babesten duten sarea, non dituzten mugak eta nola ezarri."
 >
   <div class="mx-auto max-w-6xl px-5 pb-12 md:px-8">
     <nav aria-label="Ogi-apurrak" class="etiketa pt-8 text-piedra">
       <a href="/" class="hover:text-hueso">Hasiera</a>
       <span aria-hidden="true" class="mx-2 text-rojo">/</span>
-      <span aria-current="page" class="text-hueso">05 · Perimetrala</span>
+      <span aria-current="page" class="text-hueso">05 · Segurtasun perimetrala</span>
     </nav>
 
-    <p class="etiketa mt-12 text-rojo">05 · Atal berria / Nueva sección</p>
-    <h1 class="mt-3 max-w-4xl text-[clamp(2.4rem,8vw,5.2rem)] font-extralight uppercase leading-[0.98] tracking-tight">
-      Segurtasun perimetrala<span class="text-rojo">.</span>
-    </h1>
+    <section class="perimetro-hero mt-8 grid items-center gap-8 border-y border-white/10 py-8 md:mt-12 md:grid-cols-[0.9fr_1.1fr] md:gap-10 md:py-12">
+      <div class="relative z-10 py-2">
+        <p class="etiketa text-rojo">05 / Sarearen ertza</p>
+        <h1 class="mt-4 max-w-xl text-[clamp(2.5rem,7vw,5.25rem)] font-extralight uppercase leading-[0.94] tracking-tight">
+          Segurtasun perimetrala<span class="text-rojo">.</span>
+        </h1>
+        <p class="mt-6 max-w-testua text-[1.15rem] leading-relaxed text-piedra md:text-[1.25rem]">
+          Sarearen mugan hasten da babesa. Lau kontrol hauek konexioak iragazi, komunikazioak zifratu eta arriskua segmentatzen dute.
+        </p>
+        <a href="#kontrolak" class="btn-rojo mt-7">Ezagutu lau kontrolak <span aria-hidden="true">↓</span></a>
+      </div>
 
-    <div class="mt-8 grid gap-8 border-y border-white/10 py-8 md:grid-cols-2 md:gap-12">
-      <section lang="eu" aria-labelledby="euskaraz">
-        <h2 id="euskaraz" class="text-[1.7rem] font-light">Perimetroa: lau defentsa-geruza</h2>
-        <p class="mt-3 max-w-testua text-piedra">Firewallak sareko konexioak kontrolatzen ditu; VPNak trafikoa zifratzen du; DMZak zerbitzu publikoak isolatzen ditu; proxyak eskaerak iragazten ditu. Atal bakoitzak zer egiten duen, nola saihestu daitekeen eta nola konfiguratu ikasiko duzu.</p>
-        <a href="/perimetral/eu/" class="btn-rojo mt-6">Irakurri euskaraz <span aria-hidden="true">→</span></a>
-      </section>
-      <section lang="es" aria-labelledby="castellano">
-        <h2 id="castellano" class="text-[1.7rem] font-light">El perímetro: cuatro capas de defensa</h2>
-        <p class="mt-3 max-w-testua text-piedra">El cortafuegos controla las conexiones de red; la VPN cifra el tránsito; la DMZ aísla los servicios públicos; el proxy filtra las solicitudes. En cada apartado aprenderás qué hace cada control, cómo se puede eludir y cómo desplegarlo.</p>
-        <a href="/perimetral/es/" class="btn-line mt-6">Leer en castellano <span aria-hidden="true">→</span></a>
-      </section>
+      <figure class="network-figure min-w-0 overflow-x-auto overflow-y-hidden rounded-[3px] border border-white/10 bg-carbon-950/70 px-4 py-4 md:px-5 md:py-5">
+        <figcaption class="mb-3 flex items-center justify-between gap-3">
+          <span class="text-[0.95rem] font-medium">Sarearen eskema</span>
+          <span class="etiketa text-piedra">Konexioaren bidea</span>
+        </figcaption>
+        <svg class="network-map" viewBox="0 0 640 330" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">Firewall, VPN, DMZ eta proxyaren kokapena sarean</title>
+          <desc id="map-desc">Interneteko trafikoa firewallean sartzen da. DMZa zerbitzu publikoetarako segmentua da; proxyak eskaerak iragazten ditu; VPNak urruneko erabiltzailea sare korporatiboarekin lotzen du.</desc>
+          <defs>
+            <marker id="map-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0 0L8 4L0 8" fill="none" stroke="#D94848" stroke-width="1.5" />
+            </marker>
+            <pattern id="map-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" fill="none" stroke="#ECE9E2" stroke-opacity=".045" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect x="1" y="1" width="638" height="328" rx="3" fill="url(#map-grid)" />
+          <rect x="205" y="34" width="415" height="270" rx="3" fill="none" stroke="#D94848" stroke-opacity=".38" stroke-dasharray="5 7" />
+          <text x="220" y="25" class="map-micro">PERIMETROA</text>
+
+          <path d="M147 123H220" class="map-route" marker-end="url(#map-arrow)" />
+          <path d="M382 112L458 75" class="map-route" marker-end="url(#map-arrow)" />
+          <path d="M382 134L458 170" class="map-route" marker-end="url(#map-arrow)" />
+          <path d="M147 247H190V130H220" class="map-route map-route-dash" marker-end="url(#map-arrow)" />
+          <path d="M458 174L380 232" class="map-route" marker-end="url(#map-arrow)" />
+          <path d="M299 218V167" class="map-route map-route-muted" marker-end="url(#map-arrow)" />
+
+          <g class="map-node map-node-outside">
+            <rect x="20" y="94" width="127" height="58" rx="3" />
+            <text x="83.5" y="119" text-anchor="middle" class="map-label">Internet</text>
+            <text x="83.5" y="137" text-anchor="middle" class="map-sub">kanpoko sarea</text>
+          </g>
+          <g class="map-node map-node-firewall">
+            <rect x="220" y="94" width="162" height="72" rx="3" />
+            <text x="301" y="124" text-anchor="middle" class="map-label">Firewall</text>
+            <text x="301" y="145" text-anchor="middle" class="map-sub">konexioak iragazi</text>
+          </g>
+          <g class="map-node map-node-segment">
+            <rect x="458" y="46" width="148" height="58" rx="3" />
+            <text x="532" y="72" text-anchor="middle" class="map-label">DMZ</text>
+            <text x="532" y="90" text-anchor="middle" class="map-sub">zerbitzu publikoak</text>
+          </g>
+          <g class="map-node map-node-segment">
+            <rect x="458" y="145" width="148" height="58" rx="3" />
+            <text x="532" y="171" text-anchor="middle" class="map-label">Barne-sarea</text>
+            <text x="532" y="189" text-anchor="middle" class="map-sub">zerbitzu pribatuak</text>
+          </g>
+          <g class="map-node map-node-vpn">
+            <rect x="20" y="218" width="127" height="58" rx="3" />
+            <text x="83.5" y="243" text-anchor="middle" class="map-label">VPN</text>
+            <text x="83.5" y="261" text-anchor="middle" class="map-sub">urruneko sarbidea</text>
+          </g>
+          <g class="map-node map-node-proxy">
+            <rect x="218" y="218" width="162" height="58" rx="3" />
+            <text x="299" y="243" text-anchor="middle" class="map-label">Proxy</text>
+            <text x="299" y="261" text-anchor="middle" class="map-sub">eskaerak aztertu</text>
+          </g>
+        </svg>
+        <p class="mt-2 text-[0.82rem] text-piedra">Kontrol bakoitzak bide jakin bat babesten du; ez dute elkar ordezkatzen.</p>
+      </figure>
+    </section>
+
+    <section id="kontrolak" class="mt-14" aria-labelledby="kontrolak-title">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <p class="etiketa text-rojo">Lau kontrol</p>
+          <h2 id="kontrolak-title" class="mt-2 text-[1.8rem] font-light tracking-tight md:text-[2.2rem]">Bakoitzak, zulo bat estali</h2>
+        </div>
+        <a href="#eduki-xehea" class="esteka text-[0.95rem]">Joan azalpenetara</a>
+      </div>
+      <nav aria-label="Segurtasun perimetraleko kontrolak" class="control-grid mt-5 grid gap-x-8 md:grid-cols-2">
+        {[
+          { id: '1-firewall', n: '01', title: 'Firewall', text: 'Zein konexio sar eta atera daitezkeen erabakitzen du.' },
+          { id: '2-vpn', n: '02', title: 'VPN', text: 'Sare publikoaren gaineko trafikoa babesten du.' },
+          { id: '3-dmz', n: '03', title: 'DMZ', text: 'Zerbitzu publikoak sare pribatutik bereizten ditu.' },
+          { id: '4-proxy', n: '04', title: 'Proxy', text: 'Eskaerak tartean hartu eta politikaren arabera aztertzen ditu.' },
+        ].map((item) => (
+          <a class="control-link group" href={`#${item.id}`}>
+            <span class="control-number" aria-hidden="true">{item.n}</span>
+            <span class="min-w-0">
+              <span class="block text-[1.3rem] font-normal tracking-tight transition-colors group-hover:text-rojovivo">{item.title}</span>
+              <span class="mt-1 block text-[0.95rem] leading-relaxed text-piedra">{item.text}</span>
+            </span>
+            <span class="control-arrow" aria-hidden="true">↘</span>
+          </a>
+        ))}
+      </nav>
+    </section>
+
+    <div id="eduki-xehea" class="manual-content mx-auto mt-12 max-w-testua border-t border-white/10 pt-8">
+      <Content />
     </div>
-
-    <p class="mt-6 max-w-testua text-[0.95rem] text-piedra" lang="es">Los casos de empresa son ficticios y sirven para explicar mecanismos técnicos. Las recomendaciones se presentan con fines didácticos.</p>
   </div>
 </Base>

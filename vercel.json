@@ -56,22 +56,42 @@
     },
     {
       "source": "/eu/perimetral",
-      "destination": "/perimetral/eu/",
+      "destination": "/perimetral/",
       "permanent": true
     },
     {
       "source": "/eu/perimetral/",
-      "destination": "/perimetral/eu/",
+      "destination": "/perimetral/",
       "permanent": true
     },
     {
       "source": "/es/perimetral",
-      "destination": "/perimetral/es/",
+      "destination": "/perimetral/",
       "permanent": true
     },
     {
       "source": "/es/perimetral/",
-      "destination": "/perimetral/es/",
+      "destination": "/perimetral/",
+      "permanent": true
+    },
+    {
+      "source": "/perimetral/eu",
+      "destination": "/perimetral/",
+      "permanent": true
+    },
+    {
+      "source": "/perimetral/eu/",
+      "destination": "/perimetral/",
+      "permanent": true
+    },
+    {
+      "source": "/perimetral/es",
+      "destination": "/perimetral/",
+      "permanent": true
+    },
+    {
+      "source": "/perimetral/es/",
+      "destination": "/perimetral/",
       "permanent": true
     },
     {
