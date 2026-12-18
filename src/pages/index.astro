@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import GaiZerrenda from '../components/GaiZerrenda.astro';
 import MoltenHero from '../components/MoltenHero.astro';
 import { ATALAK, ORRIAK, GAI_KOPURUA } from '../data/gida';
+import { BABES_KONTZEPTUAK } from '../data/datuen-babesa';
 
 const lehena = ORRIAK[0];
 const kasuak = ATALAK.find((a) => a.mota === 'kasuak');
@@ -87,6 +88,33 @@ const kasuKopurua = kasuak && kasuak.mota === 'kasuak' ? kasuak.kasuak.length : 
       ].map((gaia, i) => (
         <li class="border-b border-white/10">
           <a href={`/perimetral/${gaia.slug}/`} class="group flex items-start gap-4 py-5">
+            <span class="mt-1 w-7 shrink-0 font-mono text-[0.85rem] font-medium tabular-nums text-rojo" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-[1.3rem] font-normal leading-snug tracking-tight transition-colors group-hover:text-rojovivo">{gaia.izena}</span>
+              <span class="mt-1 block text-[0.98rem] leading-snug text-piedra">{gaia.laburpena}</span>
+            </span>
+            <span class="mt-0.5 hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-rojo/70 text-rojo transition group-hover:translate-x-1 group-hover:bg-rojo group-hover:text-carbon-900 sm:grid" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="datuen-babesa" aria-labelledby="datuen-babesa-izenburua" class="mx-auto mt-16 max-w-6xl px-5 md:px-8">
+    <div class="mb-6 flex items-start gap-4 border-b border-white/10 pb-6 md:items-center md:gap-5">
+      <span class="epnum mt-1 h-11 w-11 text-[0.85rem] text-rojo md:mt-0 md:h-14 md:w-14 md:text-[1rem]" aria-hidden="true">06</span>
+      <div class="min-w-0">
+        <p class="etiketa text-piedra">Datuen babesa</p>
+        <h2 id="datuen-babesa-izenburua" class="text-[1.9rem] font-light leading-tight tracking-tight md:text-[2.4rem]">
+          <a href="/datuen-babesa/" class="hover:text-rojovivo">Datuen babesa eta informazioaren segurtasuna</a>
+        </h2>
+        <p class="mt-1 max-w-testua text-piedra">Bost kontzeptu, benetako kasuak eta ariketako fitxak osatuta.</p>
+      </div>
+    </div>
+    <ol class="grid gap-x-10 md:grid-cols-2">
+      {BABES_KONTZEPTUAK.map((gaia, i) => (
+        <li class="border-b border-white/10">
+          <a href={`/datuen-babesa/${gaia.slug}/`} class="group flex items-start gap-4 py-5">
             <span class="mt-1 w-7 shrink-0 font-mono text-[0.85rem] font-medium tabular-nums text-rojo" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <span class="min-w-0 flex-1">
               <span class="block text-[1.3rem] font-normal leading-snug tracking-tight transition-colors group-hover:text-rojovivo">{gaia.izena}</span>

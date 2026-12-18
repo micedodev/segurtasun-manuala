@@ -109,6 +109,21 @@ const NAB: Record<AtalId, string> = {
                 Perimetrala
               </a>
             </li>
+            <li>
+              <a
+                href="/datuen-babesa/"
+                aria-current={Astro.url.pathname.startsWith('/datuen-babesa/') ? 'page' : undefined}
+                class:list={[
+                  'etiketa inline-block py-2 transition-colors',
+                  Astro.url.pathname.startsWith('/datuen-babesa/')
+                    ? 'text-hueso underline decoration-rojo decoration-2 underline-offset-8'
+                    : 'text-piedra hover:text-hueso',
+                ]}
+              >
+                <span class="mr-1 text-humo" aria-hidden="true">06</span>
+                Datuen babesa
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
@@ -125,7 +140,7 @@ const NAB: Record<AtalId, string> = {
           <p>Segurtasuna eta Erabilgarritasun Handia modulurako lana.</p>
         </div>
         <p class="md:text-right">
-          Perimetroko kasuak adibide didaktiko fikziozkoak dira.<br />
+          Perimetroko adibideak fikziozkoak dira; 06ko kasuak, berriz, benetakoak.<br />
           <a href="/iturriak/" class="esteka text-hueso">Ikusi iturriak</a>
         </p>
       </div>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ATALAK } from '../data/gida';
+import { BABES_KONTZEPTUAK } from '../data/datuen-babesa';
 ---
 
 <Base
@@ -76,6 +77,27 @@ import { ATALAK } from '../data/gida';
         <li><a href="https://www.incibe.es/" class="esteka" rel="noopener">INCIBE</a></li>
         <li><a href="https://www.ccn-cert.cni.es/" class="esteka" rel="noopener">CCN-CERT</a></li>
       </ul>
+    </section>
+
+    <section class="mt-14 max-w-testua" aria-labelledby="it-datuen-babesa">
+      <h2 id="it-datuen-babesa" class="border-l-2 border-rojo pl-4 text-[1.6rem] font-light tracking-tight">
+        Datuen babesa eta informazioaren segurtasuna
+      </h2>
+      <dl class="mt-4 divide-y divide-white/10 border-y border-white/10">
+        {BABES_KONTZEPTUAK.map((gaia) => (
+          <div class="py-3">
+            <dt class="font-medium">
+              <a href={`/datuen-babesa/${gaia.slug}/`} class="hover:text-rojovivo">{gaia.izena}</a>
+              <span class="font-normal text-piedra">: kasuaren iturriak</span>
+            </dt>
+            {gaia.iturriak.map((iturria) => (
+              <dd class="mt-1">
+                <a href={iturria.url} class="esteka break-words" target="_blank" rel="noopener noreferrer">{iturria.izena}</a>
+              </dd>
+            ))}
+          </div>
+        ))}
+      </dl>
     </section>
   </div>
 </Base>

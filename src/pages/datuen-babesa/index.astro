@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BABES_KONTZEPTUAK } from '../../data/datuen-babesa';
+---
+
+<Base
+  izenburua="Datuen babesa eta informazioaren segurtasuna"
+  deskribapena="Datuen babesari eta informazioaren segurtasunari buruzko bost kontzeptu, benetako kasuekin eta ariketako fitxa osatuekin."
+>
+  <div class="mx-auto max-w-6xl px-5 pb-12 md:px-8">
+    <nav aria-label="Ogi-apurrak" class="etiketa pt-8 text-piedra">
+      <a href="/" class="hover:text-hueso">Hasiera</a>
+      <span aria-hidden="true" class="mx-2 text-rojo">/</span>
+      <span aria-current="page" class="text-hueso">06 · Datuen babesa</span>
+    </nav>
+
+    <header class="relative mt-8 overflow-hidden border-y border-white/10 py-10 md:mt-12 md:py-16">
+      <div class="hatch pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+      <div class="relative max-w-4xl">
+        <p class="etiketa text-rojo">06 / Informazioa babestu</p>
+        <h1 class="mt-4 max-w-4xl text-[clamp(2.4rem,7vw,5.2rem)] font-extralight uppercase leading-[0.96] tracking-tight">
+          Datuen babesa eta informazioaren segurtasuna<span class="text-rojo">.</span>
+        </h1>
+        <p class="mt-6 max-w-testua text-[1.15rem] leading-relaxed text-piedra md:text-[1.25rem]">
+          Bost kontzeptu giltzarri: araudia, baimena, cookieak, datu-ihesak eta sarbide-kontrola. Kontzeptu bakoitzak azalpen laburra, benetako adibidea, segurtasun-kasua eta ariketako fitxa ditu.
+        </p>
+        <a href="/datuen-babesa/rgpd/" class="btn-rojo mt-7">Hasi lehen fitxarekin <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <section class="mt-12" aria-labelledby="kontzeptuak-title">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <p class="etiketa text-rojo">Bost kontzeptu · bost fitxa</p>
+          <h2 id="kontzeptuak-title" class="mt-2 text-[1.8rem] font-light tracking-tight md:text-[2.2rem]">Aukeratutako hiztegia</h2>
+        </div>
+        <a href="/iturriak/" class="esteka text-[0.95rem]">Iturri guztiak</a>
+      </div>
+      <ol class="control-grid mt-5 grid gap-x-8 md:grid-cols-2">
+        {BABES_KONTZEPTUAK.map((item, index) => (
+          <li class="border-b border-white/10">
+            <a href={`/datuen-babesa/${item.slug}/`} class="group flex min-h-32 items-start gap-4 py-5">
+              <span class="mt-1 w-8 shrink-0 font-mono text-[0.85rem] font-medium tabular-nums text-rojo" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[1.3rem] font-normal leading-snug tracking-tight transition-colors group-hover:text-rojovivo">{item.izena}</span>
+                <span class="etiketa mt-1 block !text-[0.65rem] text-rojo">{item.etiketa}</span>
+                <span class="mt-2 block text-[0.98rem] leading-snug text-piedra">{item.laburpena}</span>
+              </span>
+              <span class="mt-0.5 hidden h-9 w-9 shrink-0 place-items-center rounded-full border border-rojo/70 text-rojo transition group-hover:translate-x-1 group-hover:bg-rojo group-hover:text-carbon-900 sm:grid" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <aside class="mt-12 border-y border-white/10 py-6 md:flex md:items-center md:justify-between md:gap-8">
+      <p class="max-w-testua text-[1.02rem] leading-relaxed text-piedra">Kasuak benetako ebazpen edo segurtasun-oharretan oinarrituta daude. Fitxetan argi bereizten dira iturriak egiaztatutakoa eta proposatutako neurri didaktikoak.</p>
+      <a href="/iturriak/" class="esteka mt-4 inline-block shrink-0 md:mt-0">Egiaztatu iturriak</a>
+    </aside>
+  </div>
+</Base>

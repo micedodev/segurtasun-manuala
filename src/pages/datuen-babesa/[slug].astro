@@ -1,0 +1,166 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BABES_KONTZEPTUAK } from '../../data/datuen-babesa';
+
+export function getStaticPaths() {
+  return BABES_KONTZEPTUAK.map(({ slug }) => ({ params: { slug }, props: { slug } }));
+}
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const index = BABES_KONTZEPTUAK.findIndex((item) => item.slug === slug);
+const item = BABES_KONTZEPTUAK[index];
+if (!item) throw new Error(`Datuen babeseko kontzeptu ezezaguna: ${slug}`);
+const aurrekoa = BABES_KONTZEPTUAK[index - 1];
+const hurrengoa = BABES_KONTZEPTUAK[index + 1];
+const aukerak = ['RGPD', 'LSSI', 'Sarbide-kontrola', 'Konfidentzialtasuna', 'Osotasuna', 'Erabilgarritasuna', 'ISO 27001', 'Beste bat'];
+---
+
+<Base izenburua={item.izena} deskribapena={item.laburpena}>
+  <div class="mx-auto max-w-6xl px-5 md:px-8 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
+    <aside class="hidden pt-[5.25rem] lg:block">
+      <nav aria-label="Datuen babeseko kontzeptuak" class="sticky top-24">
+        <p class="etiketa text-rojo"><a href="/datuen-babesa/" class="hover:text-rojovivo">06 · Datuen babesa</a></p>
+        <p class="mb-4 mt-1 text-[0.95rem] text-piedra">Segurtasuna eta araudia</p>
+        <ol class="space-y-0.5 border-l border-white/10">
+          {BABES_KONTZEPTUAK.map((kontzeptua) => (
+            <li>
+              <a href={`/datuen-babesa/${kontzeptua.slug}/`} aria-current={kontzeptua.slug === slug ? 'page' : undefined}
+                class:list={['-ml-px block border-l-2 py-1.5 pl-4 text-[0.98rem] leading-snug transition-colors', kontzeptua.slug === slug ? 'border-rojo text-hueso' : 'border-transparent text-piedra hover:text-hueso']}>
+                {kontzeptua.izena}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="min-w-0 max-w-testua">
+      <nav aria-label="Ogi-apurrak" class="etiketa pt-8 text-piedra">
+        <a href="/" class="hover:text-hueso">Hasiera</a>
+        <span aria-hidden="true" class="mx-2 text-rojo">/</span>
+        <a href="/datuen-babesa/" class="hover:text-hueso">Datuen babesa</a>
+        <span aria-hidden="true" class="mx-2 text-rojo">/</span>
+        <span aria-current="page" class="text-hueso">{item.izena}</span>
+      </nav>
+
+      <nav aria-label="Datuen babeseko kontzeptuak" class="mt-5 flex gap-2 overflow-x-auto pb-2 lg:hidden">
+        {BABES_KONTZEPTUAK.map((kontzeptua) => (
+          <a href={`/datuen-babesa/${kontzeptua.slug}/`} aria-current={kontzeptua.slug === slug ? 'page' : undefined}
+            class:list={['chip shrink-0', kontzeptua.slug === slug ? 'border-rojo/60 text-rojo' : 'border-white/20 text-piedra']}>
+            {kontzeptua.izena}
+          </a>
+        ))}
+      </nav>
+
+      <header class="mt-7 border-l-2 border-rojo pl-5 md:pl-7">
+        <p class="etiketa text-rojo">06 / {item.etiketa}</p>
+        <h1 class="mt-3 break-words text-[clamp(2.75rem,9vw,5.25rem)] font-light leading-[0.98] tracking-[-0.02em]">{item.izena}<span class="text-rojo">.</span></h1>
+        <p class="mt-5 text-[1.2rem] leading-relaxed text-piedra md:text-[1.3rem]">{item.laburpena}</p>
+      </header>
+
+      <div class="manual-content mt-10">
+        <section aria-labelledby="definizioa-title">
+          <p class="etiketa text-rojo">01 / Kontzeptua</p>
+          <h2 id="definizioa-title" class="mt-2 text-[1.65rem] font-light tracking-tight">Zer da?</h2>
+          <p class="mt-4 text-[1.05rem] leading-[1.8] text-hueso">{item.definizioa}</p>
+        </section>
+
+        <section class="mt-12 border-t border-white/10 pt-8" aria-labelledby="adibidea-title">
+          <p class="etiketa text-rojo">02 / Benetako adibidea</p>
+          <h2 id="adibidea-title" class="mt-2 text-[1.65rem] font-light tracking-tight">Praktikan ikusita</h2>
+          <p class="mt-4 text-[1.05rem] leading-[1.8] text-piedra">{item.adibidea}</p>
+          <a class="esteka mt-4 inline-block break-words" href={item.iturria.url} target="_blank" rel="noopener noreferrer">{item.iturria.izena} ↗</a>
+        </section>
+
+        <section class="mt-12 border-t border-white/10 pt-8" aria-labelledby="kasua-title">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="etiketa text-rojo">03 / Segurtasun-kasua</p>
+              <h2 id="kasua-title" class="mt-2 text-[1.65rem] font-light tracking-tight">Aztertu gertatutakoa</h2>
+            </div>
+            <span class="chip border-white/20 text-piedra">Benetako kasua</span>
+          </div>
+          <dl class="mt-5 space-y-5 border-y border-white/10 py-5">
+            <div>
+              <dt class="etiketa text-hueso">Egoera</dt>
+              <dd class="mt-2 leading-relaxed text-piedra">{item.kasua.egoera}</dd>
+            </div>
+            <div>
+              <dt class="etiketa text-hueso">Zein izan zen arazoa?</dt>
+              <dd class="mt-2 leading-relaxed text-piedra">{item.kasua.arazoa}</dd>
+            </div>
+            <div>
+              <dt class="etiketa text-hueso">Arauak edo segurtasun-printzipioak</dt>
+              <dd class="mt-3 grid gap-2 sm:grid-cols-2">
+                {aukerak.map((aukera) => {
+                  const hautatua = item.kasua.araua.includes(aukera);
+                  return (
+                    <span class:list={['flex items-start gap-2 rounded-[3px] border px-3 py-2 text-[0.9rem]', hautatua ? 'border-rojo/50 bg-rojo/10 text-hueso' : 'border-white/10 text-humo']}>
+                      <span class="font-mono text-rojo" aria-hidden="true">{hautatua ? '☑' : '□'}</span>
+                      {aukera}
+                    </span>
+                  );
+                })}
+              </dd>
+            </div>
+            <div>
+              <dt class="etiketa text-hueso">Zer egin arazoa konpontzeko?</dt>
+              <dd class="mt-2 leading-relaxed text-piedra">{item.kasua.neurria}</dd>
+            </div>
+          </dl>
+          <a class="esteka mt-4 inline-block break-words" href={item.kasua.iturria.url} target="_blank" rel="noopener noreferrer">Kasua egiaztatzeko iturria: {item.kasua.iturria.izena} ↗</a>
+        </section>
+
+        <section class="mt-12 border-t border-white/10 pt-8" aria-labelledby="fitxa-title">
+          <p class="etiketa text-rojo">04 / Ariketako fitxa</p>
+          <h2 id="fitxa-title" class="mt-2 text-[1.65rem] font-light tracking-tight">Kasua osorik aztertuta</h2>
+          <p class="mt-3 leading-relaxed text-piedra">Ariketako taularen eremu guztiak beteta daude. «Proposatutako neurriak» azalpen didaktikoak dira; gainerako datuak kasuaren iturrietan oinarritzen dira.</p>
+          <div class="mt-5 overflow-hidden rounded-[3px] border border-white/10">
+            <table class="w-full border-collapse text-left text-[0.94rem]">
+              <tbody>
+                {item.fitxa.map((lerroa) => (
+                  <tr class="odd:bg-white/[0.025]">
+                    <th scope="row" class="w-[38%] border-b border-white/10 px-3 py-3 align-top font-medium text-hueso sm:w-[34%] sm:px-4">{lerroa.eremua}</th>
+                    <td class="border-b border-white/10 px-3 py-3 align-top leading-relaxed text-piedra sm:px-4">{lerroa.balioa}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mt-12 border-t border-white/10 pt-8" aria-labelledby="iturriak-title">
+          <p class="etiketa text-rojo">Egiaztatzeko</p>
+          <h2 id="iturriak-title" class="mt-2 text-[1.4rem] font-light tracking-tight">Iturriak</h2>
+          <ul class="mt-4 space-y-2">
+            {item.iturriak.map((iturria) => (
+              <li><a class="esteka break-words" href={iturria.url} target="_blank" rel="noopener noreferrer">{iturria.izena} ↗</a></li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <nav aria-label="Beste kontzeptu bat" class="mt-16 grid gap-3 border-t border-white/10 pt-6 sm:grid-cols-2">
+        {aurrekoa ? (
+          <a href={`/datuen-babesa/${aurrekoa.slug}/`} rel="prev" class="group rounded-[3px] border border-white/15 px-5 py-4 transition-colors hover:border-rojo">
+            <span class="etiketa block text-piedra"><span aria-hidden="true" class="text-rojo">← </span>Aurrekoa</span>
+            <span class="mt-1 block text-[1.15rem] transition-colors group-hover:text-rojovivo">{aurrekoa.izena}</span>
+          </a>
+        ) : <a href="/datuen-babesa/" class="group rounded-[3px] border border-white/15 px-5 py-4 transition-colors hover:border-rojo">
+          <span class="etiketa block text-piedra"><span aria-hidden="true" class="text-rojo">← </span>Atalaren aurkibidea</span>
+          <span class="mt-1 block text-[1.15rem] transition-colors group-hover:text-rojovivo">Datuen babesa</span>
+        </a>}
+        {hurrengoa && (
+          <a href={`/datuen-babesa/${hurrengoa.slug}/`} rel="next" class="group rounded-[3px] border border-white/15 px-5 py-4 text-right transition-colors hover:border-rojo">
+            <span class="etiketa block text-piedra">Hurrengoa<span aria-hidden="true" class="text-rojo"> →</span></span>
+            <span class="mt-1 block text-[1.15rem] transition-colors group-hover:text-rojovivo">{hurrengoa.izena}</span>
+          </a>
+        )}
+      </nav>
+    </article>
+  </div>
+</Base>
